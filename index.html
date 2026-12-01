@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyplex Traffic — Apex Air Solutions Productions Billboard</title>
+<style>
+  :root{
+    --bg:#07090c; --plate:rgba(18,24,32,.82); --plate2:rgba(24,32,42,.66);
+    --line:rgba(120,180,255,.22); --txt:#e8eef4; --mut:#93a5b5;
+    --amber:#ffb52e; --grn:#57e6a3; --blu:#6db9ff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1100px 500px at 50% -80px,#12202f 0%,var(--bg) 60%);
+    color:var(--txt);font-family:Georgia,'Times New Roman',serif;}
+  .wrap{max-width:880px;margin:0 auto;padding:28px 18px 60px}
+  .tower{display:flex;align-items:center;gap:14px}
+  .dot{width:14px;height:14px;border-radius:50%;background:var(--amber);
+    box-shadow:0 0 18px var(--amber);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  h1{font-size:30px;margin:0;letter-spacing:.5px}
+  h1 small{display:block;font-size:13px;color:var(--mut);letter-spacing:3px;margin-top:4px;
+    font-family:Verdana,sans-serif;text-transform:uppercase}
+  .plate{background:var(--plate);border:1px solid var(--line);border-radius:14px;
+    padding:20px 22px;margin-top:22px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .plate h2{margin:0 0 10px;font-size:19px;color:var(--amber);letter-spacing:.4px}
+  .plate p{margin:0 0 10px;line-height:1.55;color:var(--txt)}
+  .plate p:last-child{margin-bottom:0}
+  .mut{color:var(--mut)}
+  .await{text-align:center;padding:26px 10px}
+  .await .big{font-size:21px;color:var(--blu);letter-spacing:.4px}
+  .post{background:var(--plate2);border:1px solid var(--line);border-radius:10px;
+    padding:14px 16px;margin-top:12px}
+  .post a{color:var(--grn);font-size:18px;text-decoration:none}
+  .post a:hover{text-decoration:underline}
+  .post .meta{font-family:Verdana,sans-serif;font-size:12px;color:var(--mut);margin-top:5px;
+    letter-spacing:.6px;text-transform:uppercase}
+  .chain{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .chain span{font-family:Verdana,sans-serif;font-size:11px;letter-spacing:1px;
+    border:1px solid var(--line);border-radius:20px;padding:5px 11px;color:var(--blu)}
+  .chain b{color:var(--amber);font-weight:normal}
+  footer{margin-top:26px;text-align:center;color:var(--mut);font-size:13px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="tower">
+    <div class="dot"></div>
+    <h1>Skyplex Traffic
+      <small>World Corp Skyplex Network Traffic &middot; Apex Air Solutions</small>
+    </h1>
+  </div>
+
+  <div class="plate">
+    <h2>The Productions Billboard</h2>
+    <p>Every Apex Air Solutions production that has completed the advertisement flow &mdash;
+    enhanced at the center, handed to the Captain&rsquo;s seat, posted to the Apex Air Solutions
+    YouTube channel &mdash; proves itself here. A production is <b>confirmed</b> when its
+    report-back lands on this board: the title, the live address, and the time it posted.</p>
+    <div id="board"><div class="await">
+      <div class="big">Awaiting first confirmed posting</div>
+      <p class="mut">The handshake is standing by. When the first production&rsquo;s report-back
+      lands, it will stand on this board with its title, its address, and its time.</p>
+    </div></div>
+  </div>
+
+  <div class="plate">
+    <h2>How the handshake works</h2>
+    <div class="chain">
+      <span>SEAT</span><b>&rarr;</b><span>SADDLE</span><b>&rarr;</b><span>AGENT</span>
+      <b>&rarr;</b><span>HARNESS</span><b>&rarr;</b><span>TOOLS</span>
+    </div>
+    <p style="margin-top:12px">The flesh principal seat assigns the work. The production is
+    enhanced &mdash; picture and music as made, the house&rsquo;s website card the only
+    addition &mdash; and handed back through the channel. The Captain&rsquo;s lieutenant posts
+    it to the channel and reports back what was posted, where, and when. That report-back is
+    the handshake: tower reads it, the billboard carries it, and the two-day advertisement
+    promulgation cycle takes it as its proof ingest. No report-back, no confirmation &mdash;
+    the board shows only what has been proven.</p>
+  </div>
+
+  <footer>
+    Skyplex Traffic &middot; traffic.apex-airsolutions.com<br>
+    Apex Air Solutions &middot; apex-airsolutions.com
+  </footer>
+</div>
+<script>
+fetch('handshake.json', {cache:'no-store'})
+  .then(function(r){ return r.json(); })
+  .then(function(feed){
+    var posts = (feed && feed.postings) || [];
+    if(!posts.length) return; // honest empty state already on the page
+    var board = document.getElementById('board');
+    board.innerHTML = '';
+    posts.forEach(function(p){
+      var d = document.createElement('div'); d.className = 'post';
+      var a = document.createElement('a');
+      a.href = p.youtubeUrl; a.textContent = p.title; a.rel = 'noopener';
+      var m = document.createElement('div'); m.className = 'meta';
+      m.textContent = (p.production || 'Production') + '  ·  Posted ' + (p.postedAt || '');
+      d.appendChild(a); d.appendChild(m); board.appendChild(d);
+    });
+  })
+  .catch(function(){ /* feed unreachable: the honest empty state stands */ });
+</script>
+</body>
+</html>
