@@ -1,1 +1,18 @@
-{"channel": "Apex Air Solutions (YouTube)", "postings": [{"title": "Apex Signal Watch — One Glance, Three Answers | Talk, Weather, and Signals on Your Wrist", "youtubeUrl": "https://www.youtube.com/watch?v=MBMszvHHKCI", "postedAt": "2026-12-01T15:32:00-05:00", "production": "signal-watch-glance-2026-12-01"}], "station": "Skyplex Traffic — Apex Air Solutions productions billboard"}
+{
+ "channel": "Apex Air Solutions (YouTube)",
+ "postings": [
+  {
+   "title": "Apex Signal Watch — One Glance, Three Answers | Talk, Weather, and Signals on Your Wrist",
+   "youtubeUrl": "https://www.youtube.com/watch?v=MBMszvHHKCI",
+   "postedAt": "2026-12-01T15:32:00-05:00",
+   "production": "signal-watch-glance-2026-12-01"
+  },
+  {
+   "title": "Apex Cobalt Gate — The Decoy Takes the Hit | Real Customers Walk Straight In",
+   "youtubeUrl": "https://www.youtube.com/watch?v=t1Sv7fi9i-M",
+   "postedAt": "2026-12-03T15:34:00-05:00",
+   "production": "cobalt-gate-decoy-2026-12-03"
+  }
+ ],
+ "station": "Skyplex Traffic — Apex Air Solutions productions billboard"
+}
